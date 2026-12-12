@@ -1,8 +1,10 @@
-# LinkedIn export: only the two files the import script reads may be committed.
+# LinkedIn export: only the files the import script reads may be committed.
 # The full export also contains messages, connections, and contact details.
 content/linkedin/*
 !content/linkedin/Positions.csv
 !content/linkedin/Education.csv
+!content/linkedin/Certifications.csv
+!content/linkedin/Skills.csv
 !content/linkedin/README.md
 # Raw export archives, wherever they land
 Basic_LinkedInDataExport_*

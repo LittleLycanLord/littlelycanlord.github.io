@@ -26,6 +26,7 @@
   /* Entry types: always paired with a text label */
   --work: #ffb454;
   --education: #b9a2ff;
+  --certification: #f28fb5;
   --project: #4fd1c5;
   --now: #7ee787;
 
@@ -856,6 +857,10 @@ main:focus {
 
 [data-kind="education"] {
   --kind: var(--education);
+}
+
+[data-kind="certification"] {
+  --kind: var(--certification);
 }
 
 [data-kind="project"] {
