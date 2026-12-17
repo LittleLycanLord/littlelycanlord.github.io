@@ -53,7 +53,7 @@ export function compareByRecency(a, b) {
   return endKey(b).localeCompare(endKey(a)) || (b.start || "").localeCompare(a.start || "");
 }
 
-export const KIND_LABELS = { work: "Work", education: "Education", project: "Project" };
+export const KIND_LABELS = { work: "Work", education: "Education", certification: "Certificate", project: "Project" };
 
 // Colours for common languages; anything else gets a stable hue from its name.
 const LANGUAGE_COLORS = {

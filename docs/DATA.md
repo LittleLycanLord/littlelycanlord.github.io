@@ -18,7 +18,8 @@ Both scripts exit with an error, naming the file, line, and field, when an input
 | Data | Where it comes from | How to change it |
 | --- | --- | --- |
 | Projects | Public GitHub repos of `LittleLycanLord` with the **`portfolio`** topic | Add or remove the topic, edit the description or website on GitHub |
-| Work and education | `content/linkedin/Positions.csv` and `Education.csv` from a LinkedIn data export | Update LinkedIn, re-export, and replace the CSVs |
+| Work, education, certificates | `content/linkedin/Positions.csv`, `Education.csv`, and `Certifications.csv` from a LinkedIn data export | Update LinkedIn, re-export, and replace the CSVs |
+| Skills | `content/linkedin/Skills.csv`, written to `data/generated/skills.json` and shown as a "Skills (from LinkedIn)" group in the toolkit | Same as above |
 | Anything else | `data/overrides/projects.json` and `data/overrides/career.json` | Edit the JSON |
 
 Set `GITHUB_TOKEN` locally if you hit GitHub's anonymous limit (60 requests an hour). In Actions, the token is provided automatically.
@@ -61,7 +62,7 @@ Order: featured first, then `order` (lowest first), then ongoing, then most rece
 | Field | Notes |
 | --- | --- |
 | `id` | `organization-title-start` slug, e.g. `example-studio-gameplay-programmer-2024-01` |
-| `kind` | `"work"` or `"education"` |
+| `kind` | `"work"`, `"education"`, or `"certification"`. A certificate is a single date: `start` and `end` are both the issue date, and the expiry (if any) goes in `description`. |
 | `source` | `"linkedin"` or `"manual"` |
 | `title` | Job title, or for education: degree and field (or the school's name) |
 | `organization` | Company or school |
@@ -82,7 +83,7 @@ Both override files have the same shape:
 ```
 
 - **`overrides`** patches a generated entry by `id`. `"hidden": true` removes it. An id that matches nothing prints a warning, which usually means a typo or a repo that isn't tagged yet.
-- **`extra`** adds entries that don't exist at the source, such as a game jam on itch.io or a job you don't list on LinkedIn. `id` and `title` are required. Career extras also need `"kind": "work"` or `"education"`.
+- **`extra`** adds entries that don't exist at the source, such as a game jam on itch.io or a job you don't list on LinkedIn. `id` and `title` are required. Career extras also need `"kind": "work"`, `"education"`, or `"certification"`.
 - Unknown fields and wrong types are errors, so a typo like `"titel"` fails loudly instead of being ignored.
 
 ### Project fields
@@ -138,4 +139,4 @@ The workflow is [`.github/workflows/sync-and-deploy.yml`](../.github/workflows/s
 
 ## Privacy
 
-Only `Positions.csv` and `Education.csv` may live in `content/linkedin/`. `.gitignore` blocks every other file there, and blocks raw export archives anywhere in the repo. The import script reads only the columns listed in [content/linkedin/README.md](../content/linkedin/README.md). For example, Education's *Notes* and *Activities* columns are never copied.
+Only `Positions.csv`, `Education.csv`, `Certifications.csv`, and `Skills.csv` may live in `content/linkedin/`. `.gitignore` blocks every other file there, and blocks raw export archives anywhere in the repo. The import script reads only the columns listed in [content/linkedin/README.md](../content/linkedin/README.md). For example, Education's *Notes* and *Activities* columns are never copied.
