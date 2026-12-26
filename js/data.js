@@ -19,11 +19,12 @@ export const SOURCES = {
   projects: `${BASE}projects.json`,
   career: `${BASE}career.json`,
   toolkit: "data/toolkit.json",
+  skills: `${BASE}skills.json`,
 };
 
 const SCHEMA_VERSION = 1;
 const LINK_KINDS = new Set(["repo", "demo", "video", "case-study", "link"]);
-const CAREER_KINDS = new Set(["work", "education"]);
+const CAREER_KINDS = new Set(["work", "education", "certification"]);
 const PARTIAL_DATE = /^\d{4}(-(0[1-9]|1[0-2]))?$/;
 
 /** Fetch and parse JSON. Throws a descriptive Error on network or parse failure. */
@@ -52,7 +53,7 @@ export async function loadDataset(kind) {
   if (data.schemaVersion !== undefined && data.schemaVersion !== SCHEMA_VERSION) {
     console.warn(`[portfolio] ${path}: schemaVersion ${data.schemaVersion} differs from the version this page understands (${SCHEMA_VERSION}).`);
   }
-  const normalise = { projects: normaliseProject, career: normaliseCareer, toolkit: normaliseToolGroup }[kind];
+  const normalise = { projects: normaliseProject, career: normaliseCareer, toolkit: normaliseToolGroup, skills: normaliseToolGroup }[kind];
   const items = data.items.map((raw, i) => normalise(raw, reporter(path, i, raw))).filter(Boolean);
   const syncedAt = typeof data.syncedAt === "string" && !Number.isNaN(Date.parse(data.syncedAt)) ? data.syncedAt : null;
   return { items, syncedAt };
@@ -201,7 +202,7 @@ export function normaliseCareer(raw, warn) {
   const base = common(raw, warn);
   if (!base) return null;
   if (!CAREER_KINDS.has(raw.kind)) {
-    warn(`"kind" must be "work" or "education"; skipped`);
+    warn(`"kind" must be "work", "education", or "certification"; skipped`);
     return null;
   }
   return {

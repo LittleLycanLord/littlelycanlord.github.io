@@ -1,0 +1,9 @@
+{
+  "$comment": "FICTIONAL sample data for previewing the layout locally (open http://localhost:8000/?demo). Never deployed.",
+  "schemaVersion": 1,
+  "source": "demo",
+  "syncedAt": "2026-11-16T03:17:00Z",
+  "items": [
+    { "group": "Skills (from LinkedIn)", "items": ["Game Design", "Gameplay Programming", "Shader Development", "Technical Documentation"] }
+  ]
+}
