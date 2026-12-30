@@ -18,7 +18,7 @@ The site itself is plain HTML, CSS, and JavaScript with no framework or build st
 | --- | --- |
 | **Hero**: intro, links, live counts | `index.html`. Counts come from the data. |
 | **Projects**: featured carousel | `data/generated/projects.json` (GitHub) |
-| **Journey**: interactive timeline of work, education, and projects | `data/generated/career.json` (LinkedIn) + projects |
+| **Journey**: interactive timeline of work, education, certificates, and projects | `data/generated/career.json` (LinkedIn) + projects |
 | **About**: working style and toolkit | `index.html`. Languages are measured from GitHub, tools come from `data/toolkit.json`. |
 | **Contact** | `index.html` (real links only) |
 
@@ -29,7 +29,7 @@ The site itself is plain HTML, CSS, and JavaScript with no framework or build st
 | Add a project | On GitHub, give the repo a description and the `portfolio` topic (repo page → ⚙ next to **About**). It appears after the next nightly sync, or run **Actions → Sync and deploy → Run workflow**. |
 | Remove a project | Remove the `portfolio` topic, or set `"hidden": true` for it in `data/overrides/projects.json`. |
 | Feature a project, add a screenshot, role, or video | Add an entry for the repo in `data/overrides/projects.json`. Put images in `assets/img/projects/`. |
-| Add a job or degree | Update LinkedIn, request a new data export, and replace `content/linkedin/Positions.csv` / `Education.csv`. Pushing triggers a rebuild. |
+| Add a job, degree, certificate, or skill | Update LinkedIn, request a new data export, and replace the CSVs in `content/linkedin/` (`Positions`, `Education`, `Certifications`, `Skills`). Pushing triggers a rebuild. |
 | Fix or hide a timeline entry, or add one that isn't on LinkedIn | `data/overrides/career.json` |
 | Change the tools list | `data/toolkit.json` |
 | Add a contact channel | Copy the GitHub card in the `#contact` section of `index.html`. |
@@ -89,7 +89,7 @@ python -m unittest discover -s tests
 
 ## Design system
 
-All colours, type sizes, spacing, radii, and motion timings are CSS custom properties at the top of `css/site.css`. Each timeline entry type has a colour (work: amber, education: violet, project: teal), and every entry also shows a text label, so meaning never depends on colour alone.
+All colours, type sizes, spacing, radii, and motion timings are CSS custom properties at the top of `css/site.css`. Each timeline entry type has a colour (work: amber, education: violet, certificate: pink, project: teal), and every entry also shows a text label, so meaning never depends on colour alone.
 
 ## Accessibility
 

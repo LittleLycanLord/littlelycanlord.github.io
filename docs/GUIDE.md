@@ -10,7 +10,7 @@ Step-by-step guides for the things you'll do most. For field-level detail, see [
    3. If it has a playable build or live page, put that URL in **Website**. It becomes the "Live demo" link.
    4. Under **Topics**, add `portfolio`. Add other topics too (e.g. `unity`, `cpp`, `game-jam`); they show as tags.
    5. Save.
-2. **Get your LinkedIn data.** LinkedIn → **Settings & Privacy** → **Data privacy** → **Get a copy of your data** → request it. When the email arrives, unzip the archive **outside this repo**, then copy only `Positions.csv` and `Education.csv` into `content/linkedin/`.
+2. **Get your LinkedIn data.** LinkedIn → **Settings & Privacy** → **Data privacy** → **Get a copy of your data** → request it. When the email arrives, unzip the archive **outside this repo**, then copy only `Positions.csv`, `Education.csv`, `Certifications.csv`, and `Skills.csv` into `content/linkedin/`.
 3. **Merge the `rebuild` branch into `production`** (or open a pull request and merge it).
 4. **Switch Pages to Actions:** repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 5. **Run it once:** **Actions → Sync and deploy → Run workflow**. When it goes green, open https://littlelycanlord.github.io/.

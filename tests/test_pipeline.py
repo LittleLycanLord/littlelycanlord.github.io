@@ -161,6 +161,32 @@ class LinkedInImportTests(TempDirTest):
         items = li.build_career(li.parse_positions(write(self.tmp / "Positions.csv", csv_text)), [], {}, [])
         self.assertEqual(len({i["id"] for i in items}), 2)
 
+    def test_certifications(self):
+        text = (
+            "Name,Url,Authority,Started On,Finished On,License Number\n"
+            "Unity Programmer,https://example.com/c/1,Example Body,Mar 2025,Mar 2028,SECRET-123\n"
+            "Bad Link,javascript:alert(1),Example Body,2024,,\n"
+            ",https://example.com,No Name,2024,,\n"
+        )
+        items = li.parse_certifications(write(self.tmp / "Certifications.csv", text))
+        self.assertEqual([i["title"] for i in items], ["Unity Programmer", "Bad Link"])
+        first = items[0]
+        self.assertEqual((first["kind"], first["organization"]), ("certification", "Example Body"))
+        self.assertEqual((first["start"], first["end"]), ("2025-03", "2025-03"))  # a point in time, never "ongoing"
+        self.assertEqual(first["description"], "Expires Mar 2028")
+        self.assertEqual(first["links"][0]["url"], "https://example.com/c/1")
+        self.assertEqual(items[1]["links"], [])  # unsafe URL dropped
+        self.assertNotIn("SECRET-123", json.dumps(items))
+
+    def test_skills_are_deduplicated(self):
+        path = write(self.tmp / "Skills.csv", "Name\nGame Design\nShaders\nGame Design\n\n")
+        self.assertEqual(li.parse_skills(path), ["Game Design", "Shaders"])
+
+    def test_certifications_join_the_timeline(self):
+        certs = li.parse_certifications(write(self.tmp / "Certifications.csv", "Name,Authority,Started On\nX,Y,2025\n"))
+        items = li.build_career([], [], {}, [], certs)
+        self.assertEqual([i["kind"] for i in items], ["certification"])
+
 
 # ---------------------------------------------------------------------------
 # GitHub sync

@@ -39,6 +39,17 @@
       "description": "",
       "start": "2022",
       "end": "2026"
+    },
+    {
+      "id": "demo-certificate",
+      "kind": "certification",
+      "source": "manual",
+      "title": "Unity Certified Programmer (demo)",
+      "organization": "Example Certifying Body",
+      "description": "Fictional demo entry. Expires Mar 2028",
+      "start": "2025-03",
+      "end": "2025-03",
+      "links": [{ "kind": "link", "label": "View credential", "url": "https://example.com/credential" }]
     }
   ]
 }

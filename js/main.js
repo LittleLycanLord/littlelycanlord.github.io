@@ -57,15 +57,17 @@ function renderSyncedAt(...timestamps) {
 
 async function load() {
   setBusy(true);
-  const [projectsResult, careerResult, toolkitResult] = await Promise.allSettled([
+  const [projectsResult, careerResult, toolkitResult, skillsResult] = await Promise.allSettled([
     loadDataset("projects"),
     loadDataset("career"),
     loadDataset("toolkit"),
+    loadDataset("skills"),
   ]);
   const ok = (result) => (result.status === "fulfilled" ? result.value : null);
   const projects = ok(projectsResult)?.items ?? [];
   const career = ok(careerResult)?.items ?? [];
-  const groups = ok(toolkitResult)?.items ?? [];
+  const groups = [...(ok(toolkitResult)?.items ?? []), ...(ok(skillsResult)?.items ?? [])];
+  const toolkitError = [toolkitResult, skillsResult].find((r) => r.status === "rejected");
 
   // Projects carousel
   if (projectsResult.status === "fulfilled") renderProjects(mounts.projects, projects);
@@ -81,10 +83,10 @@ async function load() {
 
   // Toolkit
   renderToolkit(mounts.toolkit, projects, groups);
-  if (toolkitResult.status === "rejected") mounts.toolkit.prepend(errorNotice(toolkitResult.reason));
+  if (toolkitError) mounts.toolkit.prepend(errorNotice(toolkitError.reason));
 
   renderHeroStats(projects, career);
-  renderSyncedAt(ok(projectsResult)?.syncedAt, ok(careerResult)?.syncedAt);
+  renderSyncedAt(ok(projectsResult)?.syncedAt, ok(careerResult)?.syncedAt, ok(skillsResult)?.syncedAt);
   setBusy(false);
 }
 

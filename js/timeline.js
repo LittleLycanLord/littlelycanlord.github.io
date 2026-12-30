@@ -13,7 +13,7 @@ import { el, icon, ICONS, prefersReducedMotion } from "./dom.js";
 import { compareByRecency, durationText, KIND_LABELS, periodNodes } from "./format.js";
 import { renderLangbar, renderLinks, renderTags } from "./projects.js";
 
-const KIND_ORDER = ["work", "education", "project"];
+const KIND_ORDER = ["work", "education", "certification", "project"];
 const CHEVRON = "M6 9l6 6 6-6";
 
 export function renderTimeline(mount, entries) {
@@ -21,7 +21,7 @@ export function renderTimeline(mount, entries) {
     mount.replaceChildren(
       el("div", { className: "empty-state" }, [
         el("p", {}, [el("strong", { text: "The timeline is being set up." })]),
-        el("p", { text: "Work experience, education, and projects will appear here once they're synced." }),
+        el("p", { text: "Work experience, education, certificates, and projects will appear here once they're synced." }),
       ]),
     );
     return;
@@ -205,7 +205,8 @@ function subtitle(entry) {
 }
 
 function renderDetails(entry, id) {
-  const duration = durationText(entry.start, entry.end, entry.ongoing);
+  // A certificate is a single date, so "1 mo" would be meaningless.
+  const duration = entry.kind === "certification" ? "" : durationText(entry.start, entry.end, entry.ongoing);
   return el("div", { className: "tl-details", attrs: { id } }, [
     duration ? el("p", { className: "tl-duration", text: duration }) : null,
     entry.description ? el("p", { className: "tl-details__desc", text: entry.description }) : null,
